@@ -31,7 +31,7 @@ export function Colors() {
             <i style={{ background: c }} /><b>{name}</b><span>{text}</span>
           </button>
         ))}
-        <button><i className="rainbow" /><b>All Colors</b><span>Explore the full vintage Swatch color archive.</span></button>
+        <button className="all"><em>All colors</em><i className="clock" /><b>View All Colors</b><span>Explore the full vintage Swatch color archive.</span></button>
       </div>
     </section>
   )

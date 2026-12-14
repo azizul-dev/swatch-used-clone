@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Lato,sans-serif;color:#2f261f;background:#fff;overflow-x:hidden;border-top:4px solid #d62b23}
+body{font-family:Poppins,sans-serif;color:#2f261f;background:#fff;overflow-x:hidden;border-top:4px solid #d62b23}
 img{max-width:100%;display:block}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -202,3 +202,32 @@ aside small{display:block;margin-top:20px;color:#888}
   .trust,.cols{grid-template-columns:1fr}
   .brand{flex-direction:column;text-align:center}
 }
+
+.top{background:linear-gradient(180deg,#fbf4f1,#fff)}
+.logo{box-sizing:content-box;padding-left:18px;border-left:4px solid;border-image:linear-gradient(#d62b23 50%,#f5b400 50%) 1}
+.icons button{display:grid;place-items:center}
+.icons button[aria-label=Wishlist]{color:#ff5a4f}
+.search button{display:grid;place-items:center}
+nav::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;background:linear-gradient(90deg,#d62b23 0 20%,#f5b400 0 36%,#2e8b57 0 52%,#2f5ea8 0 68%,#8b4fc0 0 84%,#e8742c 0)}
+.shopby a{transition:.2s}
+.shopby a:hover{transform:translateY(-2px);border-color:#fff8}
+.shopby a.on{background:linear-gradient(135deg,#ff2b2b,#c4161c);box-shadow:0 6px 16px #d62b2366}
+.links>a,.drop>a{transition:color .2s}
+.links>a:hover,.drop>a:hover{color:#ff5a4f}
+.swatches i{box-shadow:inset 0 0 0 14px #ffffff2e,inset 0 0 0 28px #0000000f,0 8px 18px #0002}
+.swatches .all{position:relative}
+.swatches .all em{position:absolute;top:18px;right:20px;font-style:normal;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#a8946c}
+.swatches i.clock{box-shadow:none;border:5px dotted #c9b68c;background:linear-gradient(#5a4a32,#5a4a32) 50% 30%/3px 36% no-repeat,linear-gradient(#5a4a32,#5a4a32) 68% 50%/28% 3px no-repeat}
+.tile{box-shadow:0 16px 34px #0002;transition:transform .35s}
+.tile:hover{transform:translateY(-6px)}
+@media(min-width:1001px){.trio .tile:nth-child(2){transform:translateY(-16px)}.trio .tile:nth-child(2):hover{transform:translateY(-22px)}}
+.brand img{filter:brightness(0) invert(1)}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font-weight:700;transition:.2s}
+.social a:hover{background:#d62b23;color:#fff;transform:translateY(-3px)}
+.pay{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:34px}
+.pay li{background:#fff;color:#14110f;border-radius:5px;padding:3px 9px;font-size:10px;font-weight:700}
+.note{padding-right:80px}
+.chat{position:fixed;right:18px;bottom:72px;z-index:30;background:#3a3633;color:#fff;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 20px #0003}
+@media(max-width:1000px){nav::after{display:none}.pay{justify-content:center}}
+@media(max-width:600px){.logo{width:130px;padding-left:8px}.icons{padding:4px 6px;gap:0}.icons button{width:30px}.chat{font-size:0;padding:12px}.chat::before{content:"💬";font-size:18px}}
