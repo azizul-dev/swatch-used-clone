@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { moods, colors, arrivals, reviews, img } from './data.js'
 import { years } from './years.js'
 
@@ -37,15 +37,25 @@ export function Colors() {
   )
 }
 
-function Card({ name, price, pic, tag, wish, toggleWish, add }) {
+function Card({ name, price, pic, tag, wish, toggleWish, add, variant }) {
   const liked = wish.includes(name)
+  const arrival = variant === 'arrival'
+  const split = arrival ? name.match(/^(Swatch Gent|Midi Pop|Pop Swatch)\s+(.*)$/) : null
   return (
-    <article className="card">
-      <button className={liked ? 'tag liked' : 'tag'} onClick={() => toggleWish(name)} aria-pressed={liked}>{liked ? '♥' : '♡'} {tag}</button>
-      <div className="pic"><img loading="lazy" src={img(pic, 500)} alt={name} /></div>
-      <h4>{name}</h4>
-      <p>Tk {price}</p>
-      <button className="add" onClick={() => add(name, price)}>Add to cart</button>
+    <article className={`card ${variant}`}>
+      <button className={liked ? 'tag liked' : 'tag'} onClick={() => toggleWish(name)} aria-pressed={liked} aria-label={`Save ${name} to wishlist`}>
+        <span>{liked ? '♥' : '♡'}</span>{arrival && ' Just arrived'}
+      </button>
+      <div className="pic">
+        <img loading="lazy" src={img(pic, 600)} alt={name} />
+        <button className="add" onClick={() => add(name, price)}>Add to cart</button>
+      </div>
+      <div className="info">
+        {!arrival && <span className="yearpill">{tag}</span>}
+        <h4>{split ? <>{split[1]}<br />{split[2]}</> : name}</h4>
+        {!arrival && <p>All Vintage Swatch Watches &amp; Accessories | 1,500+ Models in Stock</p>}
+        <strong>Tk {price}</strong>
+      </div>
     </article>
   )
 }
@@ -59,7 +69,12 @@ export function YearFinder({ query, ...shop }) {
   const found = query.trim()
     ? [...new Map(years.flatMap((y) => y.items.map((i) => [i[0], [...i, y.year]]))).values()].filter((i) => match(i[0], query))
     : current.items.map((i) => [...i, year])
-  const slide = (d) => chips.current.scrollBy({ left: d * 300, behavior: 'smooth' })
+  const slide = (d) => chips.current.scrollBy({ left: d * 320, behavior: 'smooth' })
+  useEffect(() => {
+    const row = chips.current
+    const on = row.querySelector('.on')
+    row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' })
+  }, [year])
   return (
     <section className="finder" id="finder">
       <p className="eyebrow red">Swatch Finder</p>
@@ -67,7 +82,10 @@ export function YearFinder({ query, ...shop }) {
       <p className="lead">Choose a release year, then browse the watches that match the exact production period you want.</p>
       <div className="box">
         <p className="eyebrow red">{query.trim() ? `${found.length} results for "${query}"` : `${current.count} watches available from ${year}`}</p>
-        <h3>Swatch watches from {query.trim() ? 'your search' : year}</h3>
+        <div className="boxhead">
+          <h3>Swatch watches from {query.trim() ? 'your search' : year}</h3>
+          <a href="#arrivals">View all {year} watches</a>
+        </div>
         <label>Choose production year
           <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
             {years.map((y) => <option key={y.year} value={y.year}>{y.year} ({y.count})</option>)}
@@ -80,8 +98,8 @@ export function YearFinder({ query, ...shop }) {
           ))}</div>
           <button onClick={() => slide(1)} aria-label="Next years">→</button>
         </div>
-        <div className="grid">
-          {found.map(([name, price, pic, y]) => <Card key={name} name={name} price={price} pic={pic} tag={y} {...shop} />)}
+        <div className="grid" key={query.trim() || year}>
+          {found.map(([name, price, pic, y]) => <Card key={name} name={name} price={price} pic={pic} tag={y} variant="year" {...shop} />)}
         </div>
       </div>
     </section>
@@ -95,7 +113,7 @@ export function Arrivals({ query, ...shop }) {
       <h2>Just Arrived</h2>
       <p className="lead">Freshly curated pre-owned Swatch watches from the 80s, 90s, and beyond.</p>
       <div className="grid">
-        {list.map(([name, price, pic]) => <Card key={name} name={name} price={price} pic={pic} tag="Just arrived" {...shop} />)}
+        {list.map(([name, price, pic]) => <Card key={name} name={name} price={price} pic={pic} variant="arrival" {...shop} />)}
       </div>
       {!list.length && <p className="lead">No new arrivals match your search.</p>}
       <a className="cta" href="#finder">View all new arrivals</a>
