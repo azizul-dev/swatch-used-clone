@@ -101,11 +101,20 @@ nav{position:sticky;top:8px;z-index:20;max-width:1240px;margin:0 auto -8px;backg
 .arrivals{background:#f5f1e8;padding:80px max(24px,calc((100% - 1200px)/2));text-align:center}
 .cta{display:inline-block;margin-top:34px;background:#d62b23;color:#fff;padding:15px 34px;border-radius:5px;font-size:12px;font-weight:700;text-transform:uppercase}
 .banner img{width:100%}
-.reviews{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:18px 0 22px}
-blockquote{scroll-snap-align:start;border:1px solid #ece6dc;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:10px;line-height:1.6}
-blockquote small{text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:#8a8176}
-.stars{color:#f5a400;letter-spacing:3px}
-.arrow{border:1px solid #ddd;border-radius:50%;width:42px;height:42px;margin:0 5px}
+.reviewsec{padding:80px 0}
+.reviewsec>h2,.reviewsec>.lead{padding-left:16px;padding-right:16px}
+.marquee{overflow:hidden;margin-top:22px;padding:10px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:marquee 45s linear infinite;will-change:transform}
+.marquee:hover .track{animation-play-state:paused}
+.group{display:flex;gap:18px;padding-right:18px}
+@keyframes marquee{to{transform:translate3d(-50%,0,0)}}
+blockquote{position:relative;width:min(380px,80vw);min-height:300px;flex-shrink:0;text-align:left;background:#fff;border:1px solid #ece6dc;border-radius:6px;outline:1px solid #f1ede6;outline-offset:-13px;padding:30px 34px;display:flex;flex-direction:column;gap:10px;line-height:1.9;box-shadow:0 10px 26px #0000000d}
+blockquote strong{font:700 26px Montserrat,sans-serif;color:#14110f;margin-top:10px}
+blockquote small{text-transform:uppercase;font-size:11px;letter-spacing:.15em;color:#8a8176}
+blockquote p{margin-top:12px;color:#14110f}
+.badge{position:absolute;top:20px;right:22px;background:#110e0c;color:#fff;border-radius:20px;padding:3px 12px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stars{color:#d8150f;letter-spacing:3px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:2px solid #d62b23;padding:44px max(24px,calc((100% - 1200px)/2))}
 .trust div{display:flex;gap:14px;font-size:14px;line-height:1.5}
 .trust img{width:38px;height:38px;object-fit:contain}
@@ -147,13 +156,13 @@ aside small{display:block;margin-top:20px;color:#888}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trio{grid-template-columns:1fr}
   .trust,.cols{grid-template-columns:repeat(2,1fr)}
-  .reviews{grid-auto-columns:calc((100% - 20px)/2)}
 }
 @media(max-width:600px){
   .hero{height:560px;align-items:end}
   .hero>img{object-position:18%}
   .hero div{margin:0 12px 20px;background:#fffd;border-radius:16px}
   .hero div>p:last-child{font-size:15px}
+  .reviewsec{padding:52px 0}
   .wrap,.moods,.finder,.arrivals{padding-top:52px;padding-bottom:52px;padding-left:16px;padding-right:16px}
   .moodgrid article{grid-template-columns:1fr;transform:none}
   .moodgrid img{height:260px}
@@ -161,7 +170,6 @@ aside small{display:block;margin-top:20px;color:#888}
   .swatches i{width:76px;height:76px}
   .box{padding:16px}
   .grid{gap:10px}
-  .reviews{grid-auto-columns:88%}
   .trust,.cols{grid-template-columns:1fr}
   .brand{flex-direction:column;text-align:center}
 }

@@ -104,21 +104,26 @@ export function Arrivals({ query, ...shop }) {
 }
 
 export function Reviews() {
-  const track = useRef(null)
-  const slide = (d) => track.current.scrollBy({ left: d * track.current.firstChild.offsetWidth, behavior: 'smooth' })
   return (
-    <section className="wrap center" id="reviews">
+    <section className="reviewsec center" id="reviews">
       <p className="eyebrow red">Collector stories</p>
       <h2>Loved By Vintage Swatch Collectors</h2>
       <p className="lead">Discover why collectors around the world trust SwatchVintage for rare nostalgic pieces.</p>
       <p><b>Reviews from Etsy</b></p>
-      <div className="reviews" ref={track}>
-        {reviews.map(([name, role, text]) => (
-          <blockquote key={name}><strong>{name}</strong><small>{role}</small><span className="stars">★★★★★</span><p>“{text}”</p></blockquote>
-        ))}
+      <div className="marquee">
+        <div className="track">
+          {[0, 1].map((copy) => (
+            <div className="group" key={copy} aria-hidden={copy === 1}>
+              {[...reviews, ...reviews].map(([name, role, text], i) => (
+                <blockquote key={i} aria-hidden={i >= reviews.length || undefined}>
+                  <span className="badge">Etsy review</span>
+                  <strong>{name}</strong><small>{role}</small><span className="stars">★★★★★</span><p>“{text}”</p>
+                </blockquote>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-      <button className="arrow" onClick={() => slide(-1)} aria-label="Previous review">←</button>
-      <button className="arrow" onClick={() => slide(1)} aria-label="Next review">→</button>
     </section>
   )
 }
