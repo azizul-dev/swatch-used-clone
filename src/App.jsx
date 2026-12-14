@@ -5,6 +5,8 @@ import { collections, perks, trust, img } from './data.js'
 
 export default function App() {
   const [query, setQuery] = useState('')
+  const [year, setYear] = useState(2016)
+  const [color, setColor] = useState('Black')
   const [wish, setWish] = useState([])
   const [cart, setCart] = useState([])
   const [toast, setToast] = useState('')
@@ -30,7 +32,7 @@ export default function App() {
 
   return (
     <>
-      <Header query={query} setQuery={setQuery} wishCount={wish.length} cartCount={cart.length} openPanel={setPanel} />
+      <Header query={query} setQuery={setQuery} wishCount={wish.length} cartCount={cart.length} openPanel={setPanel} setYear={(y) => { setQuery(''); setYear(y) }} setColor={setColor} />
       <main>
         <section className="hero">
           <img src={img('Screenshot_2026-07-09_at_4.12.21_PM.png?v=1783591966', 2000)} alt="Vintage Swatch worn with denim" />
@@ -41,8 +43,8 @@ export default function App() {
           </div>
         </section>
         <Moods />
-        <Colors />
-        <YearFinder {...shop} />
+        <Colors active={color} setActive={setColor} />
+        <YearFinder {...shop} year={year} setYear={setYear} />
         <section className="wrap center">
           <p className="eyebrow red">Beyond pre-loved.</p>
           <h2 className="caps">New Swatch Watches, Straps &amp; Care</h2>
@@ -96,22 +98,38 @@ export default function App() {
   )
 }
 
+const socials = [
+  ['Facebook', <path fill="currentColor" d="M14 8h3V4h-3c-3 0-4 2-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5c0-.4.3-.5.5-.5z" />],
+  ['Instagram', <g fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" /></g>],
+]
+const pay = [['AMEX', '#1f72cd', '#fff'], [' Pay', '#fff', '#000'], ['Banc', '#fff', '#005498'], ['blik', '#111', '#fff'], ['G Pay', '#fff', '#3c4043'], ['iDEAL', '#ffe58a', '#c06'], ['●●', '#fff', '#2f7de1'], ['●●', '#111', '#f79e1b'], ['MB WAY', '#fff', '#c1121f'], ['PayPal', '#fff', '#003087'], ['shop', '#5a31f4', '#fff'], ['TWINT', '#000', '#fff'], ['UnionPay', '#0a6b7c', '#fff'], ['VISA', '#1434cb', '#fff']]
+const stop = (e) => e.preventDefault()
+
+function Social() {
+  return socials.map(([name, icon]) => <a key={name} href="#" aria-label={name} onClick={stop}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></a>)
+}
+
 function Footer({ notify }) {
   return (
     <footer>
-      <div className="brand"><img src={img('Swatch-Vintage-logo-tagline_d53220e6-e945-4ef3-ace8-25c5ef351223.avif?v=1792828583', 400)} alt="SwatchVintage" />
+      <div className="brand"><img src={img('Swatch-Vintage-logo-tagline_d53220e6-e945-4ef3-ace8-25c5ef351223.avif?v=1792828583', 500)} alt="SwatchVintage" />
         <p>Original watches. Remarkable stories. Always unmistakably Swatch.</p></div>
       <div className="cols">
         <div><h4>Used Swatch Collection</h4><p>Discover authentic used Swatch watches selected for collectors and enthusiasts. Every piece is inspected and prepared to help you find the right vintage style.</p>
-          <div className="social">{['f', '◎'].map((x, i) => <a key={x} href="#" aria-label={['Facebook', 'Instagram'][i]} onClick={(e) => e.preventDefault()}>{x}</a>)}</div></div>
-        <div><h4>Information</h4>{['Privacy Policy', 'Shipping Policy', 'Refund Policy', 'Terms of Service', 'Contact Information'].map((l) => <a key={l} href="#" onClick={(e) => e.preventDefault()}>{l}</a>)}</div>
-        <div><h4>Company Information</h4><p>Demo company details<br />Not a real store</p></div>
+          <div className="social"><Social /></div></div>
+        <div><h4>Information</h4>{['Privacy Policy', 'Shipping Policy', 'Refund Policy', 'Terms of Service', 'Contact Information', 'Order Support Center'].map((l) => <a key={l} href="#" onClick={stop}>{l}</a>)}</div>
+        <div><h4>Company Information</h4><p>Demo Company<br />1 Example Street<br />0000 Sample City<br />VAT: not a real business<br />E-mail:<br />contact@example.com</p></div>
         <div><h4>Stay Updated</h4><p>Get notified about newly listed used Swatches and special offers.</p>
           <form onSubmit={(e) => { e.preventDefault(); e.currentTarget.reset(); notify('Demo form: nothing was sent') }}>
-            <input type="email" required placeholder="Enter your email" aria-label="Email" /><button aria-label="Subscribe">→</button>
+            <span aria-hidden="true">✉</span><input type="email" required placeholder="Enter your email" aria-label="Email" /><button aria-label="Subscribe">→</button>
           </form></div>
       </div>
-      <ul className="pay" aria-label="Payment methods">{['AMEX', 'Apple Pay', 'Bancontact', 'G Pay', 'iDEAL', 'Maestro', 'Mastercard', 'PayPal', 'Shop Pay', 'VISA'].map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="bottom">
+        <span>© Practice clone 2026</span>
+        <button className="follow" onClick={() => notify('Demo button: nothing was followed')}>♡ Follow on <b>shop</b></button>
+        <div className="paybox"><Social />
+          <ul aria-label="Payment methods">{pay.map(([label, bg, fg], i) => <li key={i} style={{ background: bg, color: fg }}>{label}</li>)}</ul></div>
+      </div>
       <p className="note">Practice clone for a recruitment assessment. Not affiliated with SwatchVintage.</p>
     </footer>
   )

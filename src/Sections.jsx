@@ -19,8 +19,7 @@ export function Moods() {
   )
 }
 
-export function Colors() {
-  const [active, setActive] = useState('Black')
+export function Colors({ active, setActive }) {
   return (
     <section className="wrap center" id="colors">
       <h2>Discover By Color</h2>
@@ -62,8 +61,7 @@ function Card({ name, price, pic, tag, wish, toggleWish, add, variant }) {
 
 const match = (name, q) => name.toLowerCase().includes(q.trim().toLowerCase())
 
-export function YearFinder({ query, ...shop }) {
-  const [year, setYear] = useState(2016)
+export function YearFinder({ query, year, setYear, ...shop }) {
   const chips = useRef(null)
   const current = years.find((y) => y.year === year)
   const found = query.trim()
